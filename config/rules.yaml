@@ -1,0 +1,25 @@
+# All detection logic parameters live here, not in the CLI.
+rules:
+  - id: SCAN-001
+    kind: port_scan
+    title: Multiple destination ports
+    threshold: 10
+    window_seconds: 30
+    severity: medium
+    attack: T1046
+  - id: BF-001
+    kind: brute_force
+    title: Repeated authentication failures
+    threshold: 10
+    window_seconds: 60
+    severity: high
+    attack: T1110
+  - id: DNS-001
+    kind: suspicious_dns
+    title: High-entropy DNS label
+    threshold: 1
+    window_seconds: 60
+    min_entropy: 3.5
+    min_label_length: 20
+    severity: medium
+    attack: T1071.004
